@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FastFood Express - Pedidos en Línea</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <h1>🍔 FastFood Express</h1>
+        </div>
+        <nav>
+            <button id="nav-inicio" class="active" onclick="switchView('inicio')">Menú</button>
+            <button id="nav-pedido" onclick="switchView('pedido')">Mi Pedido (<span id="cart-count">0</span>)</button>
+            <button id="nav-admin" onclick="switchView('admin'); loadAdminOrders();">Admin Panel</button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="view-inicio" class="view active">
+            <div class="hero">
+                <h2>¿Qué te apetece hoy?</h2>
+                <p>Pide en línea de forma rápida, segura y deliciosa.</p>
+            </div>
+            <div class="grid-productos" id="productos-container">
+                </div>
+        </section>
+
+        <section id="view-pedido" class="view">
+            <h2 style="margin-bottom: 1.5rem;">Resumen de tu Pedido</h2>
+            <div class="seccion-pedido">
+                <div class="panel-carrito">
+                    <h3>Productos seleccionados</h3>
+                    <div id="carrito-items">
+                        </div>
+                    <div class="total-box">
+                        <span>Total:</span>
+                        <span id="total-precio">S/. 0.00</span>
+                    </div>
+                </div>
+
+                <div class="panel-form">
+                    <h3>Datos de Entrega</h3>
+                    <form id="checkout-form" onsubmit="enviarPedido(event)">
+                        <div class="form-group">
+                            <label for="nombre">Nombre Completo</label>
+                            <input type="text" id="nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="direccion">Dirección de Envío</label>
+                            <input type="text" id="direccion" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="telefono">Teléfono Celular</label>
+                            <input type="text" id="telefono" required>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%; padding: 1rem;">Confirmar y Pagar</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-admin" class="view">
+            <h2>Panel de Control - Gestión de Pedidos (CRUD)</h2>
+            <p style="color: var(--text-muted);">Administra las solicitudes en tiempo real.</p>
+            <table class="tabla-admin">
+                <thead>
+                    <tr>
+                        <th>ID Pedido</th>
+                        <th>Cliente</th>
+                        <th>Dirección</th>
+                        <th>Productos</th>
+                        <th>Total</th>
+                        <th>Estado (Update)</th>
+                        <th>Acción (Delete)</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-pedidos-body">
+                    </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
