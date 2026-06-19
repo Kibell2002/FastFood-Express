@@ -50,6 +50,26 @@ The project is currently under development and testing. Core functionalities are
 
 ---
 
+## Functional Requirements
+
+| Code  | Requirement                                                                                    |
+| ----- | ---------------------------------------------------------------------------------------------- |
+| RF-01 | The system must display the fast-food product catalog obtained from the backend.               |
+| RF-02 | The user must be able to add products to the shopping cart.                                    |
+| RF-03 | The system must automatically calculate the total order amount based on the selected products. |
+| RF-04 | The system must allow creating and storing orders through the backend API.                     |
+
+## Non-Functional Requirements
+
+| Code   | Requirement                                                                                      |
+| ------ | ------------------------------------------------------------------------------------------------ |
+| RNF-01 | The interface must be intuitive and easy to use for any user.                                    |
+| RNF-02 | The system must respond to requests in less than 3 seconds under normal conditions.              |
+| RNF-03 | The application must be compatible with modern web browsers (Chrome, Edge, Firefox, and Safari). |
+| RNF-04 | The frontend and backend must communicate through HTTP requests using JSON format.               |
+
+---
+
 ## Requirements
 
 * Node.js and npm
@@ -103,4 +123,3 @@ The website consumes the local API available at:
 ```text
 http://127.0.0.1:8000
 ```
-
